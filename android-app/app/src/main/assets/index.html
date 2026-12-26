@@ -1329,7 +1329,7 @@ function togglePlay(){
   if(state.idx < 0){ if(state.tracks.length) playAt(0, true); else toast("先搜一首歌再播放"); return; }
   if(playbackLoading){ toast("还在加载，等一下"); return; }
   if(playbackFailed || !audio.src){ playAt(state.idx, true); return; }
-  if(audio.paused) audio.play(); else audio.pause();
+  if(audio.paused){ var p=audio.play(); if(p&&p.catch)p.catch(function(){ setTimeout(function(){ audio.play().catch(function(){}); },300); }); } else audio.pause();
 }
 var lpModeBtn = $('lpMode');
 lpModeBtn.addEventListener('click', function(){

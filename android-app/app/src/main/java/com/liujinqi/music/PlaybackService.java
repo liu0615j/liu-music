@@ -130,7 +130,9 @@ public final class PlaybackService extends Service {
             positionMs = Math.max(0, (long) (intent.getDoubleExtra("position", 0) * 1000));
             durationMs = Math.max(0, (long) (intent.getDoubleExtra("duration", 0) * 1000));
             if (playing) {
-                requestAudioFocus();
+                // 不要在这里抢音频焦点：真正出声的是 WebView 的 <audio>，
+                // 它自己会申请焦点。服务再申请会把 WebView 的焦点抢走，
+                // 歌刚加载完就被系统暂停，点播放箭头也立刻停（真机已现）。
                 acquireWakeLock();
             } else {
                 releaseWakeLock();
