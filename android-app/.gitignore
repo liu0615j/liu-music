@@ -1,0 +1,8 @@
+# Signing material must never be committed.
+*.keystore
+.keystore-password
+
+# Local build and verification output.
+build/
+render-check-v26/
+*.apk
