@@ -334,6 +334,13 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .lp-times{display:flex;justify-content:space-between;font-size:13px;color:rgba(245,245,242,.75);margin-top:2px}
 .lp-controls .lp-main{background:#000;color:#fff;border:0;border-radius:50%;width:72px;height:72px;flex:0 0 72px;font-size:28px}
 .lp-controls button{color:#f5f5f2}
+
+/* v2.9.8: 播放控制全带字，底部不被歌词顶出屏幕 */
+.lyrics-in{flex:1 1 0;min-height:0;box-sizing:border-box;padding-top:30vh;padding-bottom:30vh}
+.lp-controls .lp-main{width:64px;height:64px;flex-basis:64px}
+.lp-sub button{min-height:32px}
+.lyrics-player{flex:0 0 auto}
+.lp-sub{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -406,13 +413,13 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
     <div class="lp-song" id="lpSong"></div>
     <div class="lp-progress"><input type="range" id="lpSeek" min="0" max="1000" value="0" aria-label="播放进度"><div class="lp-times"><span id="lpCur">0:00</span><span id="lpDur">0:00</span></div></div>
     <div class="lp-controls">
-      <button id="lpMode" type="button" title="播放模式">↻<small>顺序</small></button>
-      <button id="lpPrev" type="button" aria-label="上一首">⏮</button>
+      <button id="lpMode" type="button" title="播放模式">↻<small>循环</small></button>
+      <button id="lpBack" type="button" aria-label="快退15秒">⏪<small>快退</small></button>
       <button id="lpPlay" class="lp-main" type="button" aria-label="播放或暂停">▶</button>
-      <button id="lpNext" type="button" aria-label="下一首">⏭</button>
-      <button id="lpFav" type="button"><span id="lpFavIcon">♡</span><small>收藏</small></button>
+      <button id="lpFwd" type="button" aria-label="快进15秒">⏩<small>快进</small></button>
+      <button id="lpNext" type="button" aria-label="下一首">⏭<small>下一首</small></button>
     </div>
-    <div class="lp-sub"><button id="lpSave" type="button">⬇ 存歌</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
+    <div class="lp-sub"><button id="lpPrev" type="button">⏮ 上一首</button><button id="lpFav" type="button"><span id="lpFavIcon">♡</span> 收藏</button><button id="lpSave" type="button">⬇ 存歌</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
   </div>
 </div>
 
@@ -1346,8 +1353,8 @@ function togglePlay(){
 var lpModeBtn = $('lpMode');
 lpModeBtn.addEventListener('click', function(){
   state.mode = state.mode === "seq" ? "one" : (state.mode === "one" ? "shuffle" : "seq");
-  lpModeBtn.innerHTML = (state.mode === "one" ? "①" : "↻") + "<small>" + (state.mode === "seq" ? "顺序" : (state.mode === "one" ? "单曲" : "随机")) + "</small>";
-  toast(state.mode === "seq" ? "顺序播放" : (state.mode === "one" ? "单曲循环" : "随机播放"));
+  lpModeBtn.innerHTML = (state.mode === "one" ? "①" : "↻") + "<small>" + (state.mode === "seq" ? "循环" : (state.mode === "one" ? "单曲" : "随机")) + "</small>";
+  toast(state.mode === "seq" ? "循环播放" : (state.mode === "one" ? "单曲循环" : "随机播放"));
 });
 
 /* 睡眠定时：点一下轮换 关→15→30→45→60 分钟 */
@@ -1392,6 +1399,8 @@ $('lyricsCloseBtn').addEventListener('click', function(){ setLyricsOpen(false); 
 $('lpPlay').addEventListener('click', togglePlay);
 $('lpPrev').addEventListener('click', prevTrack);
 $('lpNext').addEventListener('click', function(){ nextTrack(true); });
+$('lpBack').addEventListener('click', function(){ audio.currentTime = Math.max(0, audio.currentTime - 15); });
+$('lpFwd').addEventListener('click', function(){ if(audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 15); });
 $('lpFav').addEventListener('click', function(){
   var tr = currentTrack();
   if(!tr){ toast("先选一首歌再收藏"); return; }
