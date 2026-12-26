@@ -893,14 +893,14 @@ return { tracks:out, added:added};
 function rankTracks(tracks, kw){
   /* 原唱排前面，翻唱/DJ/伴奏往后；标题带“原唱/Cover/翻唱”的有替代就直接去掉 */
   var tokens = (kw||"").split(/\s+/).filter(Boolean);
-  var coverWords = ["原唱","cover","翻唱"];
+  var coverWords = ["原唱","cover","翻唱","女声版","男声版","钢琴版","吉他版","抖音","网络版","ktv版","ktv 版","女生版","男生版","童声","合唱版","remix","dj版","dj 版"];
   var badWords = ["dj","伴奏","纯音乐","钢琴版","女声版","男版","remix","live","豪迈版","新版"];
   function isCover(t){
     var title=(t.title||"").toLowerCase();
     return coverWords.some(function(w){ return title.indexOf(w)>=0; });
   }
   var kept = tracks.filter(function(t){ return !isCover(t); });
-  if(kept.length >= 5) tracks = kept;
+  if(kept.length >= 3) tracks = kept;
   function score(t){
     var sc=0, title=t.title||"", artist=t.artist||"";
     tokens.forEach(function(tok){
