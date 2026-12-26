@@ -322,6 +322,11 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .row-sub{font-size:13px;margin-top:4px}
 .badge{font-size:11px}
 .kbtn{font-size:16px;padding:8px 20px}
+
+/* v2.9.5: 播放按钮去大圆圈，进度条挪到按钮上面 */
+.lyrics-player{display:flex;flex-direction:column}
+.lp-song{order:1}.lp-progress{order:2}.lp-controls{order:3}.lp-sub{order:4}
+.lp-controls .lp-main{border:0;width:56px;height:56px;flex:0 0 56px;font-size:34px}
 </style>
 </head>
 <body>
