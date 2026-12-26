@@ -327,6 +327,13 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .lyrics-player{display:flex;flex-direction:column}
 .lp-song{order:1}.lp-progress{order:2}.lp-controls{order:3}.lp-sub{order:4}
 .lp-controls .lp-main{border:0;width:56px;height:56px;flex:0 0 56px;font-size:34px}
+
+/* v2.9.7: 播放页底部照参考图：进度条整行、时间在条下、黑圆播放键 */
+.lp-progress{display:block;max-width:520px;margin:6px auto 0;width:100%}
+.lp-progress input[type=range]{width:100%;accent-color:#111}
+.lp-times{display:flex;justify-content:space-between;font-size:13px;color:rgba(245,245,242,.75);margin-top:2px}
+.lp-controls .lp-main{background:#000;color:#fff;border:0;border-radius:50%;width:72px;height:72px;flex:0 0 72px;font-size:28px}
+.lp-controls button{color:#f5f5f2}
 </style>
 </head>
 <body>
@@ -397,15 +404,15 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
   <div class="lyrics-in" id="lyricsIn">暂无歌词</div>
   <div class="lyrics-player">
     <div class="lp-song" id="lpSong"></div>
+    <div class="lp-progress"><input type="range" id="lpSeek" min="0" max="1000" value="0" aria-label="播放进度"><div class="lp-times"><span id="lpCur">0:00</span><span id="lpDur">0:00</span></div></div>
     <div class="lp-controls">
-      <button id="lpFav" type="button"><span id="lpFavIcon">♡</span><small>收藏</small></button>
+      <button id="lpMode" type="button" title="播放模式">↻<small>顺序</small></button>
       <button id="lpPrev" type="button" aria-label="上一首">⏮</button>
       <button id="lpPlay" class="lp-main" type="button" aria-label="播放或暂停">▶</button>
       <button id="lpNext" type="button" aria-label="下一首">⏭</button>
-      <button id="lpSave" type="button">⬇<small>存歌</small></button>
+      <button id="lpFav" type="button"><span id="lpFavIcon">♡</span><small>收藏</small></button>
     </div>
-    <div class="lp-progress"><span id="lpCur">0:00</span><input type="range" id="lpSeek" min="0" max="1000" value="0" aria-label="播放进度"><span id="lpDur">0:00</span></div>
-    <div class="lp-sub"><button id="lpMode" type="button" title="播放模式">顺序</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
+    <div class="lp-sub"><button id="lpSave" type="button">⬇ 存歌</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
   </div>
 </div>
 
@@ -1339,7 +1346,7 @@ function togglePlay(){
 var lpModeBtn = $('lpMode');
 lpModeBtn.addEventListener('click', function(){
   state.mode = state.mode === "seq" ? "one" : (state.mode === "one" ? "shuffle" : "seq");
-  lpModeBtn.textContent = state.mode === "seq" ? "顺序" : (state.mode === "one" ? "单曲" : "随机");
+  lpModeBtn.innerHTML = (state.mode === "one" ? "①" : "↻") + "<small>" + (state.mode === "seq" ? "顺序" : (state.mode === "one" ? "单曲" : "随机")) + "</small>";
   toast(state.mode === "seq" ? "顺序播放" : (state.mode === "one" ? "单曲循环" : "随机播放"));
 });
 
