@@ -353,6 +353,17 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .lp-progress input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:rgba(255,255,255,.35)}
 .lp-progress input[type=range]::-moz-range-progress{height:2px;border-radius:1px;background:#fff}
 .lp-progress input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+/* v2.9.10: 去掉定时，中间按钮调小，进度条往下放 */
+.lp-controls button{min-width:48px;height:48px}
+.lp-controls svg{width:24px;height:24px}
+#lpBack svg,#lpFwd svg{width:28px;height:28px}
+.lp-controls .lp-main{width:52px;height:52px;flex-basis:52px;font-size:22px}
+.lp-controls .mode-badge{right:6px;bottom:6px}
+.lp-song{margin-bottom:2px}
+.lp-progress{margin-top:12px}
+.lp-times{margin-top:0;line-height:1.25}
+.lp-controls{margin-top:-2px}
+
 
 </style>
 </head>
@@ -432,7 +443,7 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
       <button id="lpFwd" type="button" aria-label="快进15秒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 4 17 12 9 20"></polyline></svg></button>
       <button id="lpNext" type="button" aria-label="下一首"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 16 12 5 20" fill="currentColor" stroke="none"></polygon><line x1="19" y1="4" x2="19" y2="20"></line></svg></button>
     </div>
-    <div class="lp-sub"><button id="lpPrev" type="button">⏮ 上一首</button><button id="lpFav" type="button"><span id="lpFavIcon">♡</span> 收藏</button><button id="lpSave" type="button">⬇ 存歌</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
+    <div class="lp-sub"><button id="lpPrev" type="button">⏮ 上一首</button><button id="lpFav" type="button"><span id="lpFavIcon">♡</span> 收藏</button><button id="lpSave" type="button">⬇ 存歌</button></div>
   </div>
 </div>
 
@@ -1391,7 +1402,7 @@ function sleepTick(){
   }
   sleepBtn.textContent = "定时 " + Math.ceil(left/60000) + "分";
 }
-sleepBtn.addEventListener('click', function(){
+if(sleepBtn) sleepBtn.addEventListener('click', function(){
   sleepStep = (sleepStep + 1) % SLEEP_STEPS.length;
   var mins = SLEEP_STEPS[sleepStep];
   if(sleepTimer){ clearInterval(sleepTimer); sleepTimer = null; }
