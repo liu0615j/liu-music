@@ -297,10 +297,10 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
    左右对齐，搜索框高度由 54px 减半到 27px；去掉搜索框下面那排
    搜索历史标签，五个分类标签直接上移到标题和搜索框下面。
    搜索框内字号同步收小，避免文字在半高框里被切。 */
-.head{display:flex;align-items:center;gap:12px;padding:14px 18px 0}
+.head{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;padding:14px 18px 0}
 .head h1{flex:0 0 auto;margin:0;padding-top:0;line-height:27px;white-space:nowrap}
 .topbar{padding-top:6px;padding-bottom:2px}
-.search-row{flex:1 1 auto;width:auto;min-width:0;gap:8px}
+.search-row{flex:1 1 0;width:auto;min-width:0;gap:8px}
 .searchbar{height:27px;min-height:27px;border-radius:9px;padding:0 6px 0 12px}
 .searchbar .mag{font-size:16px;line-height:1}
 .searchbar input{height:27px;font-size:16px;line-height:27px}
