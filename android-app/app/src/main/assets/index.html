@@ -341,6 +341,19 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .lp-sub button{min-height:32px}
 .lyrics-player{flex:0 0 auto}
 .lp-sub{flex-wrap:wrap}
+/* v2.9.9: 快退快进单箭头、主控制排只留标志不带字、进度条最细 */
+.lp-controls button{position:relative}
+.lp-controls button small{display:none}
+.lp-controls svg{width:30px;height:30px;display:block}
+#lpBack svg,#lpFwd svg{width:36px;height:36px}
+.lp-controls .mode-badge{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:800;line-height:1}
+.lp-progress input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer;margin:0}
+.lp-progress input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:1px;background:linear-gradient(to right,#fff var(--p,0%),rgba(255,255,255,.35) var(--p,0%))}
+.lp-progress input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;border:0;border-radius:50%;background:#fff;margin-top:-5px}
+.lp-progress input[type=range]::-moz-range-track{height:2px;border-radius:1px;background:rgba(255,255,255,.35)}
+.lp-progress input[type=range]::-moz-range-progress{height:2px;border-radius:1px;background:#fff}
+.lp-progress input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+
 </style>
 </head>
 <body>
@@ -413,11 +426,11 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
     <div class="lp-song" id="lpSong"></div>
     <div class="lp-progress"><input type="range" id="lpSeek" min="0" max="1000" value="0" aria-label="播放进度"><div class="lp-times"><span id="lpCur">0:00</span><span id="lpDur">0:00</span></div></div>
     <div class="lp-controls">
-      <button id="lpMode" type="button" title="播放模式">↻<small>循环</small></button>
-      <button id="lpBack" type="button" aria-label="快退15秒">⏪<small>快退</small></button>
+      <button id="lpMode" type="button" title="循环播放" aria-label="播放模式，当前循环播放"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg></button>
+      <button id="lpBack" type="button" aria-label="快退15秒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 4 7 12 15 20"></polyline></svg></button>
       <button id="lpPlay" class="lp-main" type="button" aria-label="播放或暂停">▶</button>
-      <button id="lpFwd" type="button" aria-label="快进15秒">⏩<small>快进</small></button>
-      <button id="lpNext" type="button" aria-label="下一首">⏭<small>下一首</small></button>
+      <button id="lpFwd" type="button" aria-label="快进15秒"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 4 17 12 9 20"></polyline></svg></button>
+      <button id="lpNext" type="button" aria-label="下一首"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 16 12 5 20" fill="currentColor" stroke="none"></polygon><line x1="19" y1="4" x2="19" y2="20"></line></svg></button>
     </div>
     <div class="lp-sub"><button id="lpPrev" type="button">⏮ 上一首</button><button id="lpFav" type="button"><span id="lpFavIcon">♡</span> 收藏</button><button id="lpSave" type="button">⬇ 存歌</button><button id="lpSleep" type="button" title="睡眠定时">定时</button></div>
   </div>
@@ -1351,10 +1364,18 @@ function togglePlay(){
   if(audio.paused){ var p=audio.play(); if(p&&p.catch)p.catch(function(){ setTimeout(function(){ audio.play().catch(function(){}); },300); }); } else audio.pause();
 }
 var lpModeBtn = $('lpMode');
+function modeIcon(){
+  if(state.mode === "shuffle") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>';
+  if(state.mode === "one") return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg><span class="mode-badge">1</span>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>';
+}
 lpModeBtn.addEventListener('click', function(){
   state.mode = state.mode === "seq" ? "one" : (state.mode === "one" ? "shuffle" : "seq");
-  lpModeBtn.innerHTML = (state.mode === "one" ? "①" : "↻") + "<small>" + (state.mode === "seq" ? "循环" : (state.mode === "one" ? "单曲" : "随机")) + "</small>";
-  toast(state.mode === "seq" ? "循环播放" : (state.mode === "one" ? "单曲循环" : "随机播放"));
+  lpModeBtn.innerHTML = modeIcon();
+  var modeName = state.mode === "seq" ? "循环播放" : (state.mode === "one" ? "单曲循环" : "随机播放");
+  lpModeBtn.title = modeName;
+  lpModeBtn.setAttribute('aria-label', '播放模式，当前' + modeName);
+  toast(modeName);
 });
 
 /* 睡眠定时：点一下轮换 关→15→30→45→60 分钟 */
@@ -1411,7 +1432,8 @@ $('lpSave').addEventListener('click', function(){
   if(!tr || !tr.url){ toast("先选一首歌，再点存歌"); return; }
   if(tr.local) deleteLocalTrack(tr); else saveTrack(tr);
 });
-$('lpSeek').addEventListener('input', function(){ seeking = true; });
+function paintSeek(){ var s=$('lpSeek'); if(s) s.style.setProperty('--p', (s.value/10) + '%'); }
+$('lpSeek').addEventListener('input', function(){ seeking = true; paintSeek(); });
 $('lpSeek').addEventListener('change', function(){ if(audio.duration) audio.currentTime = this.value/1000*audio.duration; seeking=false; lastLyricIdx=-999; updateLyric(true); });
 
 audio.addEventListener('play', function(){
@@ -1451,7 +1473,7 @@ audio.addEventListener('loadedmetadata', function(){
   }
 });
 audio.addEventListener('timeupdate', function(){
-  var _lc=$('lpCur'),_ls=$('lpSeek'); if(_lc) _lc.textContent=fmtS(audio.currentTime); if(_ls&&audio.duration&&!seeking) _ls.value=Math.floor(audio.currentTime/audio.duration*1000);
+  var _lc=$('lpCur'),_ls=$('lpSeek'); if(_lc) _lc.textContent=fmtS(audio.currentTime); if(_ls&&audio.duration&&!seeking){ _ls.value=Math.floor(audio.currentTime/audio.duration*1000); paintSeek(); }
   updateLyric(false); mediaPosition(); notifyAndroidPosition();
 });
 
