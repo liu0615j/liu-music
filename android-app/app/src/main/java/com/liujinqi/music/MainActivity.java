@@ -128,7 +128,7 @@ public final class MainActivity extends Activity implements PlaybackService.Comm
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " LiuMusic/2.8");
+        settings.setUserAgentString(settings.getUserAgentString() + " LiuMusic/2.9");
 
         webView.addJavascriptInterface(new AndroidBridge(), "AndroidApp");
         webView.setWebViewClient(new WebViewClient() {
@@ -630,7 +630,7 @@ public final class MainActivity extends Activity implements PlaybackService.Comm
         try {
             Map<String, String> headers = new HashMap<>();
             headers.put("User-Agent",
-                    "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 LiuMusic/2.8");
+                    "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 LiuMusic/2.9");
             headers.put("Referer", "https://music.163.com/");
             retriever.setDataSource(url, headers);
             String duration = retriever.extractMetadata(
@@ -989,7 +989,7 @@ public final class MainActivity extends Activity implements PlaybackService.Comm
             conn.setConnectTimeout(15000);
             conn.setReadTimeout(30000);
             conn.setRequestProperty("User-Agent",
-                    "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 LiuMusic/2.8");
+                    "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 LiuMusic/2.9");
             conn.setRequestProperty("Accept", "*/*");
             conn.setRequestProperty("Referer", "https://music.163.com/");
             int code = conn.getResponseCode();

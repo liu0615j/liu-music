@@ -292,17 +292,30 @@ body.has-wall .topbar{background:#fff}
 .topbar{top:auto;padding:8px 18px 4px;border-bottom:1px solid #f0f0f0;box-shadow:none}
 body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
 .wrap{flex:1 1 auto;min-height:0;padding-top:6px}
+
+/* v2.9: 用户确认的顶部样子：「在线音乐」在左边，搜索框移到它右边、
+   左右对齐，搜索框高度由 54px 减半到 27px；去掉搜索框下面那排
+   搜索历史标签，五个分类标签直接上移到标题和搜索框下面。
+   搜索框内字号同步收小，避免文字在半高框里被切。 */
+.head{display:flex;align-items:center;gap:12px;padding:14px 18px 0}
+.head h1{flex:0 0 auto;margin:0;padding-top:0;line-height:27px;white-space:nowrap}
+.topbar{padding-top:6px;padding-bottom:2px}
+.search-row{flex:1 1 auto;width:auto;min-width:0;gap:8px}
+.searchbar{height:27px;min-height:27px;border-radius:9px;padding:0 6px 0 12px}
+.searchbar .mag{font-size:16px;line-height:1}
+.searchbar input{height:27px;font-size:16px;line-height:27px}
+.search-clear{width:20px;height:20px;flex:0 0 20px;font-size:13px}
+.search-go{font-size:16px;line-height:27px;padding:0 2px}
+.topbar .toolbar{margin-top:0}
+.seg button{min-height:34px;padding-top:2px;padding-bottom:5px}
 </style>
 </head>
 <body>
 <video id="bgVideo" autoplay muted loop playsinline></video>
 <div id="bgOverlay"></div>
-<!-- v2.8: 标题+搜索框+标签固定在顶部（不进滚动区），只有歌单在 .wrap 里滑 -->
+<!-- v2.9: 标题左边、半高搜索框右边，五个标签在下面；整块固定在顶部，只有歌单在 .wrap 里滑 -->
   <div class="head">
     <h1 id="siteTitle" title="在线音乐">在线音乐<small>by liu0615j</small></h1>
-  </div>
-
-  <div class="topbar">
     <form class="search-row" id="searchForm">
       <div class="searchbar">
         <span class="mag" aria-hidden="true">⌕</span>
@@ -311,7 +324,9 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
       </div>
       <button class="search-go" type="submit">搜索</button>
     </form>
-  <div class="history" id="historyRow"></div>
+  </div>
+
+  <div class="topbar">
 
   <div class="toolbar">
     <div class="seg" role="tablist" aria-label="列表">
@@ -343,7 +358,7 @@ body.has-wall .head,body.has-wall .topbar{background:rgba(255,255,255,.94)}
   <div id="status"></div>
   <div class="list" id="list"></div>
 
-  <p class="footer">安卓版 2.8 · 搜歌走公开接口，待验歌曲验完才标全曲；点 ⬇ 存到手机，本地歌库没网也能听。导入的歌曲只存在这台手机里，不上传。版权归原平台和权利方所有。</p>
+  <p class="footer">安卓版 2.9 · 搜歌走公开接口，待验歌曲验完才标全曲；点 ⬇ 存到手机，本地歌库没网也能听。导入的歌曲只存在这台手机里，不上传。版权归原平台和权利方所有。</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -507,7 +522,9 @@ storeSet('music-search-history-v1', historyKw);
 renderHistory();
 }
 function renderHistory(){
-var row = $('historyRow'); row.innerHTML = "";
+/* v2.9: 搜索框下面的搜索历史标签已去掉，不再渲染那一排。 */
+return;
+var row = $('historyRow'); if(!row) return; row.innerHTML = "";
 if(!historyKw.length) return;
 var lab = document.createElement('span'); lab.className = "h-label"; lab.textContent = "我搜过："; row.appendChild(lab);
 historyKw.forEach(function(w){

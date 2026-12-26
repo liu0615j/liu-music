@@ -45,8 +45,8 @@ mkdir -p "$GEN_DIR" "$CLASSES_DIR" "$DEX_DIR" "$(dirname "$OUT_APK")"
   --java "$GEN_DIR" \
   --min-sdk-version 26 \
   --target-sdk-version 35 \
-  --version-code 19 \
-  --version-name 2.8 \
+  --version-code 20 \
+  --version-name 2.9 \
   "$BUILD_DIR/resources.zip"
 
 find "$APP_DIR/app/src/main/java" "$GEN_DIR" -name '*.java' > "$BUILD_DIR/sources.txt"
